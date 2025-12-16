@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --faa-blue: #003366;
+  --faa-gold: #C5A600;
+  --radar-green: #00FF41;
+  --scope-dark: #0a0f14;
+  --scope-lighter: #141d26;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  background: linear-gradient(135deg, var(--scope-dark) 0%, var(--scope-lighter) 100%);
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scope-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--faa-blue);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faa-gold);
+}
+
+/* Radar sweep animation */
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Glow effect */
+.glow-green {
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+}
+
+.glow-gold {
+  box-shadow: 0 0 20px rgba(197, 166, 0, 0.3);
+}
+
+/* Typing indicator */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.typing-dot {
+  animation: blink 1s infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Message fade in */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Markdown styling in messages */
+.prose-fdts {
+  @apply text-gray-100;
+}
+
+.prose-fdts h1, .prose-fdts h2, .prose-fdts h3 {
+  @apply text-faa-gold font-semibold mt-4 mb-2;
+}
+
+.prose-fdts p {
+  @apply mb-3;
+}
+
+.prose-fdts ul, .prose-fdts ol {
+  @apply ml-4 mb-3;
+}
+
+.prose-fdts li {
+  @apply mb-1;
+}
+
+.prose-fdts code {
+  @apply bg-scope-dark px-1.5 py-0.5 rounded text-radar-green font-mono text-sm;
+}
+
+.prose-fdts pre {
+  @apply bg-scope-dark p-4 rounded-lg overflow-x-auto mb-3;
+}
+
+.prose-fdts pre code {
+  @apply bg-transparent p-0;
+}
+
+.prose-fdts strong {
+  @apply text-faa-gold font-semibold;
+}
+
+.prose-fdts table {
+  @apply w-full border-collapse mb-3;
+}
+
+.prose-fdts th, .prose-fdts td {
+  @apply border border-faa-blue/30 px-3 py-2 text-left;
+}
+
+.prose-fdts th {
+  @apply bg-faa-blue/20 text-faa-gold;
+}
